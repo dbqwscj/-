@@ -36,16 +36,6 @@ python run_all.py --data $raw --out results/final_profit
 
 终端展示的末列为周胜率，最大回撤为下降幅度。分析 CSV 另保留带符号的 max_drawdown。年化每年按 52 周计算，夏普率采用零无风险收益。后段参与了回顾性选择，结论以独立数据复验为准。
 
-## 更新论文图表
-
-使用独立交付的 LaTeX 工程。生成中文图表需要 Microsoft YaHei、SimHei 或 Noto Sans CJK SC；Windows XeLaTeX 编译使用系统宋体和黑体。
-
-~~~powershell
-python -m value_plus.paper --results results/final_profit --paper "论文工程目录"
-Set-Location "论文工程目录"
-xelatex -interaction=nonstopmode -halt-on-error main.tex
-xelatex -interaction=nonstopmode -halt-on-error main.tex
-~~~
 
 使用含因子及组合相关性 CSV 的最终回测结果更新图表。命令 python -m value_plus.empirical --results results/final_profit 可单独补算收益分解、市场状态、回撤和费用的 CSV。
 
